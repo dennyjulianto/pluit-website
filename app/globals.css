@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/*
+ * PLuSCare / RS Pluit — design tokens
+ *
+ * Nilai di-port dari `pluit-mobile` Flutter AppColors supaya website +
+ * mobile punya tampilan identik. Jangan definisi hex lokal — pakai
+ * variabel ini (`bg-primary`, `text-ink`, dll) agar kalau rebrand
+ * cukup ganti di satu tempat.
+ */
+
+:root {
+  /* Brand */
+  --primary: #e51d1f;
+  --primary-dark: #c21719;
+  --primary-darker: #8e1012;
+  --primary-soft: #fde8e8;
+  --accent: #1ba14a;
+
+  /* Netral */
+  --ink: #131a2b;
+  --muted: #6b7687;
+  --line: #edf1f6;
+  --canvas: #f6f8fb;
+  --surface: #ffffff;
+  --input-fill: #f1f4f9;
+
+  /* Semantik */
+  --success: #13a66a;
+  --warning: #f0a020;
+  --warning-ink: #8a5a00;
+  --danger: #e5484d;
+  --gold: #f5a623;
+
+  /* Kategori (icon tile) */
+  --cat-green: var(--success);
+  --cat-violet: #7c5cfc;
+  --cat-orange: #f2714b;
+  --cat-teal: #13b5b1;
+  --cat-blue: #3a7bd5;
+  --cat-pink: #ef5da8;
+  --cat-indigo: #6c7bff;
+
+  /* Soft shadow — port dari Flutter softShadow */
+  --shadow-soft:
+    0 8px 18px 0 rgba(16, 24, 40, 0.06),
+    0 1px 3px 0 rgba(16, 24, 40, 0.03);
+
+  /* Radius standar (selaras AppRadii di mobile) */
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-darker: var(--primary-darker);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-input-fill: var(--input-fill);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-warning-ink: var(--warning-ink);
+  --color-danger: var(--danger);
+  --color-gold: var(--gold);
+
+  --color-cat-green: var(--cat-green);
+  --color-cat-violet: var(--cat-violet);
+  --color-cat-orange: var(--cat-orange);
+  --color-cat-teal: var(--cat-teal);
+  --color-cat-blue: var(--cat-blue);
+  --color-cat-pink: var(--cat-pink);
+  --color-cat-indigo: var(--cat-indigo);
+
+  --font-sans: var(--font-plus-jakarta), system-ui, sans-serif;
+  --font-display: var(--font-plus-jakarta), system-ui, sans-serif;
+}
+
+html,
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+h4,
+h5 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Utilities tambahan (v4 syntax @utility) */
+@utility bg-brand-gradient {
+  background-image: linear-gradient(to bottom right, #f0211f, #bf1518);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility card {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+}
